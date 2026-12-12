@@ -33,19 +33,38 @@ body {
 .home {
   min-height: 100svh;
   display: grid;
-  grid-template-rows: 1fr auto;
+  grid-template-rows: auto 1fr auto;
 }
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px 32px 0;
+}
+.top .mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-weight: 400;
+  font-size: 19px;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  opacity: .85;
+}
+.top .mark img { width: 26px; height: auto; }
 
 .home main {
   display: grid;
   place-items: center;
-  padding: 4vh 4vw 0;
+  padding: 2vh 4vw 0;
 }
 
 .film {
   position: relative;
   margin: 0;
-  width: min(1100px, 100%, calc((100svh - 140px) * 16 / 9));
+  width: min(1100px, 100%, calc((100svh - 230px) * 16 / 9));
 }
 
 .film video {
@@ -60,10 +79,16 @@ body {
   mask-composite: intersect;
 }
 
+.soon {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 18px;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
 .sound {
-  display: block;
-  margin: 18px auto 0;
-  padding: 6px 10px;
+  padding: 6px 0;
   border: 0;
   background: none;
   color: var(--muted);
@@ -97,3 +122,10 @@ footer a:hover, footer a:focus-visible { color: var(--ink); }
 .legal h2 { font-weight: 400; font-size: 19px; margin: 40px 0 8px; }
 .legal p { margin: 0 0 14px; }
 .legal a { color: var(--ink); }
+
+@media (max-width: 600px) {
+  .top { padding: 20px 20px 0; }
+  .top .mark { font-size: 17px; }
+  .home main { padding: 0 0; }
+  .soon { font-size: 16px; }
+}
