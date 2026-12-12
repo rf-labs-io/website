@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RF Labs</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f0ebe4">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="assets/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="home">
+<main>
+  <h1 class="sr-only">RF Labs</h1>
+  <figure class="film">
+    <video id="film" src="assets/rf-labs.mp4" poster="assets/poster.jpg"
+           muted playsinline preload="auto" aria-label="RF Labs film"></video>
+    <button id="sound" class="sound" type="button" aria-pressed="false">Sound on</button>
+  </figure>
+</main>
+<footer>
+  <a href="impressum.html">Impressum</a>
+</footer>
+<script>
+(() => {
+  const v = document.getElementById('film');
+  const b = document.getElementById('sound');
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const label = () => {
+    if (v.ended) b.textContent = 'Play again';
+    else if (v.paused) b.textContent = 'Play';
+    else b.textContent = v.muted ? 'Sound on' : 'Sound off';
+    b.setAttribute('aria-pressed', String(!v.muted));
+  };
+
+  const toggle = () => {
+    if (v.ended || v.paused) {
+      if (v.ended) v.currentTime = 0;
+      v.muted = false;
+      v.play();
+    } else {
+      v.muted = !v.muted;
+    }
+    label();
+  };
+
+  if (!calm) v.play().catch(() => {}).finally(label);
+  ['play', 'pause', 'ended', 'volumechange'].forEach(e => v.addEventListener(e, label));
+  b.addEventListener('click', toggle);
+  v.addEventListener('click', toggle);
+  label();
+})();
+</script>
+</body>
+</html>
