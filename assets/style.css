@@ -129,3 +129,15 @@ footer a:hover, footer a:focus-visible { color: var(--ink); }
   .home main { padding: 0 0; }
   .soon { font-size: 16px; }
 }
+
+/* Phones held sideways: give the film the height */
+@media (max-height: 500px) and (orientation: landscape) {
+  .top { padding: 12px 24px 0; }
+  .top .mark { font-size: 16px; }
+  .top .mark img { width: 22px; }
+  .sound { font-size: 14px; }
+  .home main { padding: 6px 4vw 0; }
+  .film { width: min(100%, calc((100svh - 120px) * 16 / 9)); }
+  .soon { margin-top: 10px; font-size: 15px; }
+  footer { padding: 10px; }
+}
